@@ -1,0 +1,49 @@
+import React from "react";
+
+const Header = () => {
+  return (
+    <header className="header">
+      <div className="header-container">
+        {/* Логотип */}
+        <div className="logo">
+          <div className="logo-icon">🎮</div>
+          <div className="logo-text">
+            <span className="logo-main">GAME</span>
+            <span className="logo-sub">social</span>
+          </div>
+        </div>
+
+        {/* Основная навигация */}
+        <nav className="nav">
+          <NavItem icon="📝" text="Посты" active={true} />
+          <NavItem icon="👥" text="Люди" />
+          <NavItem icon="👾" text="Группы" />
+          <NavItem icon="🎯" text="Задания" badge="3" />
+          <NavItem icon="👤" text="Профиль" />
+        </nav>
+
+        {/* Правая часть */}
+        <div className="header-right">
+          <button className="notification-btn">
+            <span className="bell">🔔</span>
+            <span className="badge">2</span>
+          </button>
+          <button className="create-post-btn">+ Создать</button>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+// Компонент для пункта меню
+const NavItem = ({ icon, text, active = false, badge }) => {
+  return (
+    <button className={`nav-item ${active ? "active" : ""}`}>
+      <span className="nav-icon">{icon}</span>
+      <span className="nav-text">{text}</span>
+      {badge && <span className="nav-badge">{badge}</span>}
+    </button>
+  );
+};
+
+export default Header;

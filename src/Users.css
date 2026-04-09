@@ -1,0 +1,301 @@
+/* Общие стили */
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  color: #fff;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Заголовок с общим количеством пользователей */
+.all-users {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 40px;
+  padding: 20px;
+  background: linear-gradient(90deg, #ff0066, #ff9900, #00ccff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 30px rgba(255, 0, 102, 0.3);
+  position: relative;
+  font-family: "Arial Black", sans-serif;
+  letter-spacing: 1px;
+}
+
+.all-users::before {
+  content: "👥";
+  margin-right: 10px;
+  font-size: 32px;
+}
+
+.all-users::after {
+  content: "";
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff0066,
+    #ff9900,
+    #00ccff,
+    transparent
+  );
+  border-radius: 2px;
+  opacity: 0.7;
+}
+
+/* Список пользователей */
+.users {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 30px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Карточка пользователя */
+.user-info {
+  background: rgba(25, 25, 35, 0.9);
+  border-radius: 20px;
+  padding: 25px;
+  border: 2px solid;
+  border-image: linear-gradient(45deg, #ff0066, #ff9900) 1;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(5px);
+}
+
+.user-info::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    circle at top right,
+    rgba(255, 0, 102, 0.1),
+    transparent 60%
+  );
+  z-index: 0;
+}
+
+.user-info:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 60px rgba(255, 0, 102, 0.3);
+  border-image: linear-gradient(45deg, #00ccff, #ff9900) 1;
+}
+
+.user-info:hover .user-email {
+  background-position: 100% 0;
+}
+
+/* Email пользователя */
+.user-email {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  font-weight: 600;
+  word-break: break-word;
+  padding-bottom: 15px;
+  border-bottom: 2px solid;
+  border-image: linear-gradient(90deg, #ff0066, transparent) 1;
+  color: #ffffff;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(90deg, #ff0066, #ff9900, #00ccff);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-position: 0 0;
+  transition: background-position 0.5s ease;
+}
+
+/* Уровень пользователя */
+.user-level {
+  font-size: 18px;
+  margin: 20px 0;
+  color: #ff9900;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.user-level::before {
+  content: "⚡";
+  font-size: 24px;
+  filter: drop-shadow(0 0 5px #ff9900);
+}
+
+/* Опыт пользователя */
+.user-exp {
+  font-size: 16px;
+  margin: 25px 0 0 0;
+  color: #00ccff;
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+/* Прогресс-бар (добавляем для user-exp) */
+.user-exp::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  margin-top: 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.user-exp::before {
+  content: attr(data-exp);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: calc((attr(data-exp-percentage)) * 1%);
+  height: 20px;
+  background: linear-gradient(90deg, #ff0066, #ff9900);
+  border-radius: 10px;
+  margin-top: 8px;
+  transition: width 1.5s ease-out;
+  box-shadow: 0 0 15px rgba(255, 0, 102, 0.5);
+  z-index: 2;
+}
+
+/* Декоративные элементы для карточек */
+.user-info::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 0, 102, 0.1),
+    rgba(0, 204, 255, 0.1)
+  );
+  border-radius: 50%;
+  filter: blur(15px);
+  z-index: 0;
+}
+
+/* Индикатор уровня */
+.user-info .level-badge {
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  background: linear-gradient(45deg, #ff0066, #ff9900);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 15px;
+  font-weight: bold;
+  font-size: 14px;
+  box-shadow: 0 5px 15px rgba(255, 0, 102, 0.3);
+  z-index: 2;
+}
+
+/* Анимации */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.user-info {
+  animation: float 3s ease-in-out infinite;
+}
+
+.user-info:nth-child(2n) {
+  animation-delay: 0.5s;
+}
+
+.user-info:nth-child(3n) {
+  animation-delay: 1s;
+}
+
+/* Эффект свечения при наведении */
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(255, 0, 102, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(255, 0, 102, 0.5);
+  }
+}
+
+.user-info:hover {
+  animation: glow 2s infinite;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+
+  .users {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .user-info {
+    padding: 20px;
+  }
+
+  .all-users {
+    font-size: 24px;
+    padding: 15px;
+  }
+
+  .all-users::after {
+    width: 200px;
+  }
+}
+
+/* Скроллбар */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#ff0066, #ff9900);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(#00ccff, #ff9900);
+}
